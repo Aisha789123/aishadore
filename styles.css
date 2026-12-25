@@ -199,5 +199,5 @@ footer a{color:inherit;text-underline-offset:5px;padding:8px 0}
   .r-hint{font-size:8vw}
   .field textarea{height:74px}
 }
-@media (max-aspect-ratio:4/5) and (max-height:720px){#studio.closing{grid-template-rows:42svh 1fr}#studio{grid-template-rows:28svh 1fr}}
+@media (max-aspect-ratio:4/5) and (max-height:800px){#studio.closing{grid-template-rows:44svh 1fr}#studio{grid-template-rows:27svh 1fr}.write{gap:11px}.starter{margin-top:-8px}}
 @media (prefers-reduced-motion:reduce){.flame i{animation:none}.gift img{transition:none}}

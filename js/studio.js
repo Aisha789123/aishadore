@@ -19,7 +19,7 @@ const Studio = (() => {
 
   function layout() {
     const W = pre.clientWidth, H = pre.clientHeight;
-    pre.style.setProperty("--ew", Math.min(W * .8, H * 1.15) + "px");
+    pre.style.setProperty("--ew", Math.min(W * .8, (isTall() ? innerHeight * .44 : H) * 1.15) + "px");
     pre.style.setProperty("--bw", Math.min(W * .8, H * .62) + "px");
     pre.style.setProperty("--cw", Math.min(W * .85, H * .72) + "px");
     pre.style.setProperty("--lw", Math.min(W * .8, H * .68) + "px");
