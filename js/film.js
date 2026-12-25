@@ -41,6 +41,7 @@ function Film() {
     const right = tall ? 0 : W * .225, low = tall ? H * .1 : 0;
     gsap.set([env.el, env2.el, env.body, env2.body, bouquet.el, letter.el, cake.el, ".say", ".wordmark", ".hero-foot", env.shells, env2.shells, env.seal, env2.seal, env.left, env.right], { clearProps: "transform,opacity,visibility" });
     env.setSealWhole(true); env.setFlap(0); env2.setFlap(1); letter.fold(0); letter.ink(0); bouquet.set(0);
+    for (let i = 0; i < 5; i++) cake.flame(i, 0);
     gsap.set(env.seal, { z: 14 }); gsap.set(env2.seal, { z: 14, autoAlpha: 0, scale: 1.7 });
     gsap.set(env.el, { y: tall ? -H * .02 : H * .075, rotation: -2.5 }); gsap.set(bouquet.el, { scale: s0, y: eh * .02, z: 1, autoAlpha: 0 });
     gsap.set(cake.el, { left: "50%", top: tall ? H * .93 - cw * 1.2496 * .955 : H * .97 - cw * 1.2496 * .955, x: -cw / 2 - (tall ? 0 : W * .2), autoAlpha: 0 });
