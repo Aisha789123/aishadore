@@ -42,11 +42,11 @@
   </section>
 
   <section id="choose">
-    <h2>What goes inside?</h2>
+    <div class="choose-head"><h2>What goes inside?</h2><p>You get a link to send. They get an envelope to open. No app, no account.</p></div>
     <div class="gifts">
       <button class="gift gift-flowers" data-make="flowers"><img src="img/bloom.webp" alt="" loading="lazy"><span>Flowers</span></button>
       <button class="gift gift-cake" data-make="cake"><img src="img/cake-lit.webp" alt="" loading="lazy"><span>Birthday cake</span></button>
-      <button class="gift gift-letter" data-make="letter"><img src="img/letter.webp" alt="" loading="lazy"><em>Dear you,</em><span>A letter</span></button>
+      <button class="gift gift-letter" data-make="letter"><img src="img/letter.webp" alt="" loading="lazy"><em>Dear Zaid,</em><span>A letter</span></button>
     </div>
   </section>
 
@@ -74,12 +74,13 @@
       </fieldset>
       <label class="field"><span>Who is it for?</span><input name="to" maxlength="28" required placeholder="Their name" dir="auto"></label>
       <label class="field"><span>What do you want to say?</span><textarea name="msg" maxlength="600" required rows="5" placeholder="Write it the way you would say it." dir="auto"></textarea></label>
+      <button type="button" class="link starter">Give me a first line</button>
       <label class="field"><span>From</span><input name="from" maxlength="28" required placeholder="Your name" dir="auto"></label>
       <button class="btn" type="submit">Close the envelope</button>
     </div>
     <div class="sealing" hidden>
       <h2>Press the wax.</h2>
-      <p>Keep the button pressed until the seal sets.</p>
+      <p>Hold the envelope or the button until the seal sets.</p>
       <button type="button" class="btn hold">Hold to seal</button>
       <button type="button" class="link back">Change something</button>
     </div>
@@ -101,8 +102,8 @@
   <div class="world world-rose"></div><div class="world world-night"></div><div class="world world-desk"></div>
   <div class="r-cake"></div>
   <div class="r-env"></div>
-  <div class="r-note"></div>
   <canvas class="petals" aria-hidden="true"></canvas>
+  <div class="r-note"></div>
   <p class="r-hint" aria-live="polite"></p>
   <button class="btn r-blow" hidden>Use my breath</button>
   <div class="r-end" hidden><button class="link again">Open it again</button><button class="btn reply">Send one back</button></div>

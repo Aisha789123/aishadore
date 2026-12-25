@@ -167,7 +167,7 @@ function Letter({ shadow = true } = {}) {
       const lists = inks.map(build);
       // largest hand that still fits the sheet
       const h = inks[0].clientHeight, W = el.clientWidth;
-      let size = W * .078;
+      let size = W * .1;
       if (h) for (; size > W * .026; size *= .95) { inks[0].style.fontSize = size + "px"; if (inks[0].scrollHeight <= h + 2 && inks[0].scrollWidth <= inks[0].clientWidth + size) break; }
       inks.forEach((k) => (k.style.fontSize = size + "px"));
       let at = 0;

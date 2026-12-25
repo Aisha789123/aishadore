@@ -10,7 +10,7 @@ function Film() {
   leanTo(env, stage);
 
   // the envelope asks for a name by writing a few itself
-  const names = ["Mina", "Mum", "Yusuf", "Grandpa", "Sofia", "you"];
+  const names = ["Noor", "Zaid", "Aroosha", "Ibrahim", "Momina", "Zohaan", "Anoosha", "Muhammad", "Eman", "Ismail", "Farah", "Ilyas", "Shabnam"];
   let ni = 1, typed = false, timer = 0;
   const demo = () => {
     if (typed) return;
@@ -18,7 +18,7 @@ function Film() {
     const tick = () => {
       if (typed) return;
       env.name.placeholder = word.slice(0, k); env.fitName(word);
-      if (k++ < word.length) timer = setTimeout(tick, 110); else timer = setTimeout(demo, 1900);
+      if (k++ < word.length) timer = setTimeout(tick, 110); else timer = setTimeout(demo, 1500);
     }; tick();
   };
   env.name.placeholder = names[0]; env.fitName(names[0]); timer = setTimeout(demo, 2200);
@@ -36,7 +36,7 @@ function Film() {
     const cw = tall ? Math.min(W * .86, H * .5) : H * .74;
     const lw = tall ? Math.min(W * .84, H * .52) : H * .66;
     stage.style.setProperty("--ew", ew + "px"); stage.style.setProperty("--bw", bw + "px"); stage.style.setProperty("--cw", cw + "px"); stage.style.setProperty("--lw", lw + "px");
-    letter.write({ to: "Mina", msg: "you were there on the worst day of my year. You brought soup, and you did not ask me anything.\nI never thanked you properly. So here it is, on paper.", from: "Aisha" });
+    letter.write({ to: "Momina", msg: "You were there on the worst day of my year. You brought soup, and you did not ask me anything.\nI never thanked you properly. So here it is, on paper.", from: "Aisha" });
     const eh = ew * .6355, s0 = eh * .9 / (bw * 1.5), ls = Math.min(ew * .86 / lw, eh * .92 / (lw * 1.3573 * .344));
     const right = tall ? 0 : W * .225, low = tall ? H * .1 : 0;
     gsap.set([env.el, env2.el, env.body, env2.body, bouquet.el, letter.el, cake.el, ".say", ".wordmark", ".hero-foot", env.shells, env2.shells, env.seal, env2.seal, env.left, env.right], { clearProps: "transform,opacity,visibility" });
@@ -88,6 +88,7 @@ function Film() {
     // 5. the letter
     tl.to(cake.el, { autoAlpha: 0, duration: 1.1 }, 18)
       .to("#film .world-desk", { opacity: 1, duration: 1.5 }, 18)
+      .fromTo("#film .petals", { opacity: 1 }, { opacity: 0, duration: 1.2 }, 18)
       .fromTo("#film .world-desk", { scale: 1.16 }, { scale: 1, duration: 9, ease: "none" }, 18)
       .set(env2.el, { autoAlpha: 1 }, 18.2)
       .to(letter.el, { y: tall ? H * .1 : 0, rotation: tall ? 0 : 2.5, duration: 1.7, ease: "power3.out" }, 18.5);

@@ -16,7 +16,7 @@ const Receive = (() => {
     [".r-env", ".r-cake", ".r-note"].forEach((s) => ($(s).textContent = ""));
     gsap.set([$(".world-night"), $(".world-desk")], { opacity: 0 }); gsap.set($(".world-rose"), { opacity: 1, scale: 1.06 }); dark(false);
     end.hidden = true; blowBtn.hidden = true; hint.textContent = "";
-    petals ||= Petals($(".petals")); petals.start(); petals.rate = 1.2;
+    petals ||= Petals($(".petals")); petals.start(); petals.rate = 1.2; gsap.set($(".petals"), { opacity: 1 });
     env = Envelope({ sealTag: "button" }); $(".r-env").append(env.el); env.setName(g.to); env.seal.tabIndex = -1; leanTo(env, root, 7);
     env.front = env.el.querySelector(".env-front"); env.front.style.cursor = "pointer";
     env.front.onclick = turn; root.onkeydown = (e) => { if (state === "front" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); turn(); } };
@@ -84,7 +84,7 @@ const Receive = (() => {
     };
     C.flames.forEach((f, i) => (f.f.onclick = () => outOne(i)));
     const allOut = () => { state = "note"; stopMic(); blowBtn.hidden = true; say("");
-      gsap.to(C.el, tall ? { y: -H * .29, scale: .74, duration: 1.8, delay: 1.7, ease: "power2.inOut" } : { x: -W * .21, duration: 1.8, delay: 1.7, ease: "power2.inOut" });
+      gsap.to(C.el, tall ? { y: -H * .275, scale: .66, duration: 1.8, delay: 1.7, ease: "power2.inOut" } : { x: -W * .21, duration: 1.8, delay: 1.7, ease: "power2.inOut" });
       note(2.2).call(() => {}); hint.style.bottom = ""; };
     blowBtn.onclick = async () => {
       try {
@@ -103,7 +103,7 @@ const Receive = (() => {
     const L = Letter(), i = { v: 0 }, f = { v: 1 }, eh = ew * .6355; env.slot.append(L.el); L.write(data); L.ink(0); L.fold(1);
     const lw = L.el.offsetWidth, ls = Math.min(ew * .86 / lw, eh * .92 / (lw * 1.3573 * .344)); petals.rate = 0;
     gsap.set(L.el, { scale: ls, y: eh * .12, z: 1 });
-    t.to(L.el, { y: -eh * .75, duration: 1.2, ease: "power2.out" }, 1.6).to($(".world-desk"), { opacity: 1, duration: 1.6 }, 2.3)
+    t.to(L.el, { y: -eh * .75, duration: 1.2, ease: "power2.out" }, 1.6).to($(".world-desk"), { opacity: 1, duration: 1.6 }, 2.3).to($(".petals"), { opacity: 0, duration: 1.2 }, 2.3)
       .to(env.shells, { y: H * 1.2, duration: 1.4, ease: "power2.in" }, 2.5).to(env.el, { y: 0, duration: 1.5, ease: "power2.inOut" }, 2.5)
       .to(L.el, { y: -H * .035, scale: 1, rotation: -1, duration: 1.7, ease: "power2.inOut" }, 2.8)
       .to(f, { v: 0, duration: 1.7, ease: "power2.inOut", onUpdate: () => L.fold(f.v) }, 3.1).call(() => dark(true), null, 3)

@@ -5,6 +5,15 @@ const Studio = (() => {
   const parts = { write: $(".write"), sealing: $(".sealing"), send: $(".send") };
   let env, gift, kind = "flowers", grown = { v: 0 }, opener = null;
 
+  const lines = {
+    flowers: ["You did it. I knew you would.", "No reason. I just wanted you to have flowers today.", "Thank you for always picking up the phone.", "I was wrong, and I am sorry."],
+    cake: ["Happy birthday! I am so glad you were born.", "Another year of you. Lucky us.", "Save me a slice. I mean it."],
+    letter: ["I never told you this, but ", "I still think about the day we met.", "You probably forgot this. I did not."],
+  };
+  let lineAt = 0;
+  const starter = $(".starter"), isLine = (t) => !t.trim() || Object.values(lines).flat().includes(t);
+  starter.onclick = () => { form.msg.value = lines[kind][lineAt++ % lines[kind].length]; starter.textContent = "Another one"; form.msg.focus({ preventScroll: true }); form.msg.setSelectionRange(999, 999); grow(); };
+
   const values = () => ({ gift: kind, to: form.to.value.trim(), from: form.from.value.trim(), msg: form.msg.value.trim() });
   const show = (k) => Object.entries(parts).forEach(([n, el]) => (el.hidden = n !== k));
 
@@ -40,14 +49,14 @@ const Studio = (() => {
     if (g) kind = g; form.elements.gift.value = kind;
     if (to) form.to.value = to;
     env.el.style.visibility = "hidden"; spot.style.opacity = 1; gsap.set(spot, { clearProps: "all" });
-    show("write"); layout(); mount();
+    root.style.transition = "none"; root.classList.remove("closing"); pre.dataset.off = 1; show("write"); layout(); mount(); root.style.transition = "";
     gsap.fromTo(root, { yPercent: 100 }, { yPercent: 0, duration: .8, ease: "power4.out", clearProps: "transform" });
     if (!isTall()) setTimeout(() => form.elements[form.to.value ? "msg" : "to"].focus({ preventScroll: true }), 700);
   }
   function close() { root.hidden = true; document.body.classList.remove("locked"); window.lenis?.start(); opener?.focus?.({ preventScroll: true }); }
 
-  form.addEventListener("change", (e) => { if (e.target.name === "gift") { kind = e.target.value; mount(); } });
-  form.addEventListener("input", (e) => { if (e.target.name !== "gift") grow(); });
+  form.addEventListener("change", (e) => { if (e.target.name === "gift") { kind = e.target.value; lineAt = 0; mount(); } });
+  form.addEventListener("input", (e) => { if (e.target.name === "gift") return; if (!form.msg.value) starter.textContent = "Give me a first line"; starter.style.visibility = isLine(form.msg.value) ? "" : "hidden"; grow(); });
   $(".close").onclick = close;
   root.addEventListener("keydown", (e) => {
     if (e.key === "Escape") close();
@@ -56,9 +65,9 @@ const Studio = (() => {
 
   // the gift drops into the envelope, the flap folds down
   form.addEventListener("submit", (e) => {
-    e.preventDefault(); const v = values(), H = pre.clientHeight;
+    e.preventDefault(); const v = values(), H = isTall() ? innerHeight * .6 : pre.clientHeight;
     for (const f of ["to", "msg", "from"]) if (!v[f]) { form.elements[f].value = ""; form.elements[f].reportValidity(); return; }
-    show("sealing"); env.setName(v.to); env.setFlap(1); env.setSealWhole(true);
+    root.classList.add("closing"); delete pre.dataset.off; delete $(".hold").dataset.off; show("sealing"); env.setName(v.to); env.setFlap(1); env.setSealWhole(true);
     gsap.killTweensOf([env.el, env.body, env.seal, spot]);
     gsap.set(env.body, { rotationY: 180, rotationX: 0 }); gsap.set(env.seal, { autoAlpha: 0, scale: 1.7, z: 14 });
     const o = { v: 1 };
@@ -69,13 +78,13 @@ const Studio = (() => {
       .to(env.el, { y: 0, duration: 1, ease: "power2.inOut" }, 1.05);
     $(".hold").focus({ preventScroll: true });
   });
-  $(".back").onclick = () => { show("write"); gsap.to(env.el, { y: pre.clientHeight * 1.2, duration: .6, ease: "power2.in" }); gsap.to(spot, { scale: 1, y: 0, autoAlpha: 1, duration: .7, delay: .2, ease: "power3.out" }); };
+  $(".back").onclick = () => { root.classList.remove("closing"); pre.dataset.off = 1; show("write"); gsap.to(env.el, { y: pre.clientHeight * 1.2, duration: .6, ease: "power2.in" }); gsap.to(spot, { scale: 1, y: 0, autoAlpha: 1, duration: .7, delay: .2, ease: "power3.out" }); };
 
-  holdButton($(".hold"), 900, (p) => {
+  const pressing = (p) => {
     $(".hold").style.setProperty("--p", p);
     gsap.set(env.seal, { autoAlpha: span(p, 0, .3), scale: 1.7 - .55 * p });
-  }, () => {
-    $(".hold").style.setProperty("--p", 0); navigator.vibrate?.(30);
+  }, sealed = () => {
+    pre.dataset.off = $(".hold").dataset.off = 1; $(".hold").style.setProperty("--p", 0); navigator.vibrate?.(30);
     const v = values(), url = GiftLink.url(v);
     $(".send h2").textContent = `Ready for ${v.to}.`; $(".url").value = url;
     $(".wa").href = "https://wa.me/?text=" + encodeURIComponent(`${v.to}, I sealed something for you. Open it here: ${url}`);
@@ -85,7 +94,8 @@ const Studio = (() => {
       .to(env.body, { rotationX: 7, duration: .1 }).to(env.body, { rotationX: 0, duration: .5, ease: "back.out(3)" })
       .to(env.body, { rotationY: 0, duration: 1.3, ease: "power2.inOut" }, "+=.3")
       .call(() => { show("send"); $(".wa").focus({ preventScroll: true }); });
-  });
+  };
+  holdButton($(".hold"), 900, pressing, sealed); holdButton(pre, 900, pressing, sealed);
   $(".copy").onclick = async (e) => { const b = e.currentTarget; $(".url").select(); try { await navigator.clipboard.writeText($(".url").value); } catch { document.execCommand("copy"); } b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy link"), 1800); };
   $(".more").onclick = () => navigator.share({ title: "Aishadore", text: `${values().to}, I sealed something for you.`, url: $(".url").value }).catch(() => {});
   $(".try").onclick = () => Receive.open(values(), { trial: true });
