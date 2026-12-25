@@ -13,6 +13,6 @@ Open `index.html` in a browser. There is nothing to install or build.
 - `js/receive.js` what the receiver sees and does
 - `img/`, `fonts/` everything is local
 
-Links only work for other people once the site is online. Blowing out the candles with a microphone needs https.
+The whole gift travels inside the link. Blowing out the candles with a microphone needs https.
 
-Designed by Aisha
+Designed by Aisha (@aisha_aif16)
